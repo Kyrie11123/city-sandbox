@@ -1,6 +1,14 @@
 # 城市沙盘 · City Sandbox
 
-用 Codex 和 Blender，把你熟悉的一条街做成可以在浏览器里逛的三维沙盘。这个 Skill 会引导 Agent 从 OpenStreetMap 取得街区轮廓，参考实拍或图纸制作地标，再把模型放回原址。你可以把视角拉近到建筑入口，绕到另一侧，也可以切换昼夜、回到城市全景。
+用 AI Agent 和 Blender，把你熟悉的一条街或一整座城做成可以在浏览器里逛的三维沙盘。这个 Skill 会引导 Agent 从 OpenStreetMap 取得街区轮廓，参考实拍或图纸制作地标，再把模型放回原址；v2 版本进一步提炼了深圳、上海、杭州三城开源项目的核心渲染与工程代码范式，并内置通用脚手架脚本。
+
+> **三城完整实机成品与开源参考仓库**：[Kyrie11123/interactive-3d-city-sandbox](https://github.com/Kyrie11123/interactive-3d-city-sandbox)（含深圳南山、上海浦东与外滩、浙江杭州三城完整源码、30 座精模工程及可双击直玩的离线包）。
+
+## Skill 内置内容
+
+- **6 阶段全流程规范与验收清单**：`SKILL.md`、`references/`、`templates/`、`prompts/creation-prompts.md`
+- **三城提炼核心代码范式（`references/patterns/`）**：48 秒整城同步灯光秀 GLSL、海湾/大江限频平面镜面反射、DEM 山地防裂缝裙边与两级实例化森林、迁飞鸟群与航船、多城懒加载与 `?capture=1` 自动验收钩子
+- **即用型通用脚本（`scripts/`）**：`osm-to-local-meters.py`（OSM 转局部米制坐标与楼高审计）、`build-offline-html.cjs`（esbuild + gzip 单文件离线 HTML 打包器）
 
 ## 安装到你的项目
 

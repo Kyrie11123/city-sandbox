@@ -1,6 +1,6 @@
 ---
 name: city-sandbox
-description: 用 OpenStreetMap、Blender 和实景或 AI 多视图，在用户自己的工作区制作可交互的 HTML 三维城市沙盘。适用于从城市选区、景观白模、地标外观复原到街区装配、昼夜与网页交付，也可单独返修地标落位、建筑材质和动态效果。
+description: 用 OpenStreetMap、Blender、Three.js / WebGL 和实景或 AI 多视图，在用户自己的工作区制作可交互的 HTML 三维城市沙盘与多城合集。适用于城市选区、地形白模、GLB 地标复原、街区装配、水面反射、整城夜景灯光秀、实例化林木、飞鸟航运与离线单文件网页交付，也可单独返修地标落位、材质与动态效果。
 ---
 
 # 制作一座可以走进去看的城市沙盘
@@ -30,6 +30,19 @@ description: 用 OpenStreetMap、Blender 和实景或 AI 多视图，在用户�
 ## 分配制作精度
 
 按相机能看到的距离安排细节。远处先保证体量、屋顶和街廓；近处再做幕墙凹凸、通透网架、柱间净空和材料接缝。重点地标要能经受环绕。用户强调外观复刻时，请把模型渲染和该部位的实景资料放在一起检查，尤其是玻璃、石材和金属在白天的色差。全城灯光秀、飞鸟和航拍按具体任务启用，保留一条普通设备可以流畅浏览的路径。
+
+## 三城实战代码范式与通用脚手架（按需读取）
+
+做到对应阶段再打开对应文档，不要一次性把所有范式塞进上下文。完整跑通的深/沪/杭三城实机源码与 30 座精模工程参考见开源仓库：[interactive-3d-city-sandbox](https://github.com/Kyrie11123/interactive-3d-city-sandbox)。
+
+| 何时查阅 | 范式 / 脚手架 | 解决什么问题 |
+| --- | --- | --- |
+| 第 1–2 阶段 | [OSM 转局部米制脚本](scripts/osm-to-local-meters.py) | WGS84 局部切平面转换、楼高单位解析与实测/估算覆盖率统计 |
+| 第 5 阶段 | [整城灯光秀着色器范式](references/patterns/lightshow-shaders.md) | 48 秒世界空间波前、两岸应答、`fwidth` 防闪烁立面灯具 |
+| 第 5 阶段 | [水面波浪与平面反射范式](references/patterns/water-and-reflection.md) | 自适应海面网格、限频 `Reflector` 镜面反射、驳岸防穿帮 |
+| 第 5 阶段 | [山地、林木与城市动态范式](references/patterns/terrain-forest-motion.md) | DEM 补丁垂直裙边防裂缝、两级实例化顺坡森林、飞鸟与航船 |
+| 第 6 阶段 | [离线单文件与多城架构范式](references/patterns/offline-atlas-architecture.md) | `gzip+base64` 内嵌、多城懒加载显存释放、`?capture=1` 自动视觉自检钩子 |
+| 第 6 阶段 | [单文件离线 HTML 打包器](scripts/build-offline-html.cjs) | `esbuild` + 魔数校验 + 原子写入，一键打包可双击运行的单 HTML |
 
 ## 交给用户
 
