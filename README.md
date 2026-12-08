@@ -10,17 +10,13 @@
 - **三城提炼核心代码范式（`references/patterns/`）**：48 秒整城同步灯光秀 GLSL、海湾/大江限频平面镜面反射、DEM 山地防裂缝裙边与两级实例化森林、迁飞鸟群与航船、多城懒加载与 `?capture=1` 自动验收钩子
 - **即用型通用脚本（`scripts/`）**：`osm-to-local-meters.py`（OSM 转局部米制坐标与楼高审计）、`build-offline-html.cjs`（esbuild + gzip 单文件离线 HTML 打包器）
 
-## 安装到你的项目
+## 安装到你的项目（一句话自然语言安装）
 
-**用 Git 安装**　打开终端，进入准备制作沙盘的项目根目录，执行以下命令。Git 会创建所需的上级目录。
+直接把本仓库地址发给你的 AI Agent（如 Codex、Claude Code、Cursor、Antigravity 等），用自然语言让它安装即可，无需手动敲命令行：
 
-```sh
-git clone https://github.com/Kyrie11123/city-sandbox.git .agents/skills/city-sandbox
-```
+> 帮我安装这个 3D 城市沙盘创作 Skill：https://github.com/Kyrie11123/city-sandbox.git
 
-**下载 ZIP 安装**　在本仓库页面选择 **Code → Download ZIP** 并解压。打开解压后直接包含 `SKILL.md` 的文件夹（默认分支为 `main` 时通常叫 `city-sandbox-main`），将这个文件夹改名为 `city-sandbox`，放进目标项目的 `.agents/skills/`。如果上级目录还不存在，先创建。
-
-两种方式安装后，都可以在目标项目中找到 `.agents/skills/city-sandbox/SKILL.md`。在该项目打开一个新的 Codex 会话，输入 `$city-sandbox` 即可选择。如果使用其他 Agent，见[安装与调用](安装与调用.md)。
+*(如需手工拷贝安装，也可直接将包含 `SKILL.md` 的文件夹放入项目的 `.agents/skills/city-sandbox`，详见[安装与调用](安装与调用.md)。)*
 
 ## 准备建模工具和参考图
 
