@@ -59,25 +59,29 @@ vec4 cityLightChannels(vec2 metres, float seconds) {
 同一束光波扫过不同建筑时，必须按建筑类型（`f`: 0=超高写字楼，1=住宅，4/5=公建，6=历史保护建筑）输出完全不同的发光几何，并用 `fwidth()` 做屏幕空间抗锯齿，防止远处移动镜头时细灯带剧烈闪烁：
 
 ```glsl
-// 基于 fwidth 的像素级抗锯齿灯带蒙版
+// 能量守恒像素级抗锯齿灯带蒙版（避免远景细灯带在移动时忽明忽暗频闪）
 float crispStrip(float dist, float halfWidth, float pixelSize) {
-  return 1.0 - smoothstep(max(0.0, halfWidth - pixelSize * 0.48),
-                          halfWidth + max(0.11, pixelSize * 0.55), dist);
+  float p = max(0.16, pixelSize * 1.25);
+  float cov = 1.0 - smoothstep(max(0.0, halfWidth - p * 0.5), halfWidth + p * 0.65, dist);
+  return cov * clamp((halfWidth * 1.35) / max(halfWidth * 1.35, p * 0.75), 0.38, 1.0);
 }
 
-// 建筑级电路继电器：让每栋楼有稳定的个体亮暗差异，避免全城齐刷刷发白
+// 全城共同参与的建筑电路继电器：
+// 关键原则：不要把占城市 70% 的住宅/城中村压暗到 0.05！让所有建筑共同参与流灯，
+// 通过亮度主次（CBD/地标 0.85–1.30 > 住宅/商业 0.55–1.02 > 城中村 0.48–0.85）拉开立体层次。
 float buildingCircuit(float kind, float seed, vec2 worldXZ, float seconds) {
   float fixture = fract(seed * 31.217 + 0.37);
-  // 办公塔楼高参与度；住宅与历史建筑克制压低，保留日常窗光
-  float load = kind < 0.5 ? mix(0.40, 1.15, smoothstep(0.20, 0.76, fixture))
-             : kind < 1.5 ? mix(0.06, 0.72, smoothstep(0.28, 0.86, fixture))
-             : mix(0.35, 0.90, fixture);
-  float relay = cityFront(seconds / 4.0 - dot(worldXZ, vec2(0.0010, 0.00067)) + 0.11 * fixture);
-  return load * mix(0.15, 1.0, relay);
+  float load = kind < 0.5 ? mix(0.84, 1.28, smoothstep(0.10, 0.80, fixture)) // CBD 写字楼主角
+             : kind < 1.5 ? mix(0.54, 0.94, smoothstep(0.12, 0.84, fixture)) // 高层住宅同步流灯
+             : kind < 2.5 ? mix(0.64, 1.02, fixture)                         // 骑楼与临街商业
+             : kind < 3.5 ? mix(0.48, 0.84, fixture)                         // 高密城中村点阵光潮
+             : mix(0.62, 0.98, fixture);                                     // 低密公建与文化区
+  float relay = cityFront(seconds / 4.0 - dot(worldXZ, vec2(0.00088, 0.00058)) + 0.10 * fixture);
+  return load * mix(0.24, 1.0, relay);
 }
 ```
 
 ### 实战避坑要点
-1. **顶点算波前、片元算灯具**：在顶点着色器或 CPU 仅计算宏观波前 `cue`，片元里叠加檐线 `eave`、转角 `corner`、竖梃 `ribs` 与楼层带 `rail`，性能开销极低且邻楼连贯。
-2. **保护建筑与住宅克制用色**：像外滩历史建筑（`kind > 5.5`）应把冷青波前大幅向暖琥珀金 `vec3(1.42, 0.71, 0.27)` 混合，保留建筑历史厚重感，同时仍能隐约呼应全城节拍。
-3. **保留“非演出基础夜灯”**：关闭灯光秀时，建筑依然要有按楼层随机分布的居住窗光与商业底层灯，确保夜景静态画面本身就成立。
+1. **顶点算波前、片元算灯具 + 必配 5-Pass 光学辉光 Bloom**：在顶点着色器计算宏观波前 `cue`，片元叠加檐线 `eave`、转角 `corner`、竖梃 `ribs`、楼层带 `rail` 与**真实米制屋顶外框灯条**，最终通过 1/5 分辨率 5-Pass 叠加光学辉光（`cityLightHalo`）产出真实夜景空气感，绝不做干瘪无辉光的贴片发光。
+2. **乐章色相分离，杜绝“混光发白”**：当一个乐章包含两种主色（如冰青 + 珊瑚红、或青蓝 + 琥珀金）时，必须用 `smoothstep(0.18, 0.82, wave)` 将两种颜色分流到不同岸线或交替波段，严禁等权相加导致高光区发白过曝；仅对古塔/历史保护建筑做克制暖金洗墙。
+3. **保留“非演出基础夜灯”与抗闪烁窗格淡出**：逐窗 `floor(lattice)` 随机亮暗必须在 `smoothstep(0.16, 0.62, max(fp.x, fp.y))` 处提前过渡为大套间亮区与平滑均值，根治远景移动时的像素跳闪。
