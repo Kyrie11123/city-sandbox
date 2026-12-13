@@ -1,0 +1,4 @@
+interface:
+  display_name: "城市沙盘 · Blender 高精度版（GPT‑6.3 Astra）"
+  short_description: "全域高精度 Blender 城市建模，试拍地标、普通街区和动态并验收航拍"
+  default_prompt: "使用 $city-sandbox-astra 以全域高精度模式制作指定区域的 Blender 城市沙盘。区分实据和推定，先试拍地标与周边、近景动作和树木，再按要求交付可编辑工程及穿越影片。"
