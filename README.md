@@ -1,6 +1,6 @@
 # 城市沙盘 · Astra
 
-**用 Blender 制作可编辑的真实城区与穿越机影片。** 当前版本为 1.2，面向 GPT-6.3 Astra 的项目级 Skill。
+**用 Blender 制作可编辑的真实城区与穿越机影片。** 当前版本为 1.2.1，面向 GPT-6.3 Astra 的项目级 Skill。
 
 | 想要的作品 | 对应分支 | 调用名称 |
 | --- | --- | --- |
@@ -9,13 +9,30 @@
 
 两个版本可以装进同一项目的不同文件夹。这个分支包含创作流程和 7 个检查、构建脚本。地理数据、单体模型、材质、字体、配乐与视频需要按项目另行准备。模型和思考强度由使用端选择。
 
-## 复制一句话安装
+## 一句话安装
 
-把这段话发给能操作你项目文件的 Agent。
+把这句话发给能操作项目文件的 AI。
 
 ```text
-请把 https://github.com/Kyrie11123/city-sandbox.git 的 astra 分支安装到当前项目的 .agents/skills/city-sandbox-astra/。保留原版 city-sandbox。核对 SKILL.md 的 name 为 city-sandbox-astra，检查 scripts 和 references 是否齐全，确认本机 Blender、Python 和 FFmpeg 的可用情况，然后给我一条城市穿越机示例。
+帮我装一下 GitHub 上 Kyrie11123/city-sandbox 仓库里 astra 分支的新版 Skill，装好给我看个上海示例。
 ```
+
+## 装好后，试试上海陆家嘴
+
+```text
+用 $city-sandbox-astra 帮我做一条上海陆家嘴的白天穿越机视频，15 秒，2K 30 帧。地标和路线你来选，开场就冲进楼群，地标出场时配上专属图标和艺术字名称，最后停在最震撼的全景。
+```
+
+想拍别的地方，把「上海陆家嘴」换成「广州珠江新城」或你想拍的街区就行。 不用自己查楼名、写航线或列建模步骤。
+
+如果只想做模型，也可以直接说「用 `$city-sandbox-astra` 做广州珠江新城的高精度沙盘，交付可编辑的 Blender 工程，先不拍视频。」
+
+安装时会请 AI 给出上面的示例。手动解压后，如果没看到示例，在项目里单独输入 `$city-sandbox-astra` 即可查看。
+
+<details>
+<summary>手动下载、Git 安装和安装检查</summary>
+
+给负责安装的 AI：将本分支根目录安装到当前项目的 `.agents/skills/city-sandbox-astra/`，保留原版 `city-sandbox` 和已有本地改动。核对 `SKILL.md` 的名称、`agents/openai.yaml`、`scripts/` 和 `references/`。安装成功后读取 [安装后和第一次使用](SKILL.md#安装后和第一次使用)，直接展示其中的上海示例和换地名提示。安装示例不启动制作。
 
 也可以直接[下载 Astra 分支 ZIP](https://github.com/Kyrie11123/city-sandbox/archive/refs/heads/astra.zip)。解压后将含 `SKILL.md` 的文件夹放进项目的 `.agents/skills/` 下，目录名为 `city-sandbox-astra`。不要把外层压缩包目录再套一遍。若当前会话未发现新 Skill，在项目中重新打开会话。
 
@@ -25,9 +42,10 @@
 git clone --single-branch --branch astra --depth 1 https://github.com/Kyrie11123/city-sandbox.git .agents/skills/city-sandbox-astra
 ```
 
-## 第一条片子
+</details>
 
-先选一小片有地标、普通建筑和生活场景的街区。把样例里的地点、主角、方向和时长换成你想拍的内容。
+<details>
+<summary>想自己指定航线时，可参考上海详细版</summary>
 
 ```text
 请使用 $city-sandbox-astra，以全域高精度模式重建上海陆家嘴核心区约 1 平方公里，交付可编辑的 Blender 工程和 15 秒白天穿越机视频。原生 2560×1440、30 帧每秒，连续飞行，不插帧。
@@ -39,7 +57,7 @@ git clone --single-branch --branch astra --depth 1 https://github.com/Kyrie11123
 先用交付分辨率试拍最难的连续段，自行修正行人滑步、车船运动、树冠或桥面闪烁、遮挡与文字冲突，再完成全片。保留逐帧续渲清单，分别报告技术检查、画面判断和仍未验证的地方。默认本机执行。
 ```
 
-如果只需要模型，写明街区边界、要近看的地点和视距，要求交付可编辑场景及多方向检查图即可。
+</details>
 
 ## 需要什么环境
 
@@ -47,7 +65,7 @@ git clone --single-branch --branch astra --depth 1 https://github.com/Kyrie11123
 - 白模工具使用外部 Python，准备 Shapely 2.1+ 和 GEOS 3.10+。PNG 完整性检查用 Pillow。带 `bpy` 的脚本使用 Blender 内置 Python。具体命令与文件格式见下表。
 - 出片建议准备 FFmpeg 和 FFprobe。高分辨率序列需预留磁盘空间。先以本机试渲计时估算，不预设云端权限、显卡型号和渲染速度。
 
-## 1.2 的工作顺序
+## 工作顺序
 
 | 环节 | 该看什么 | 工具与说明 |
 | --- | --- | --- |
