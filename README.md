@@ -10,8 +10,10 @@
 **要做 Blender 穿越机视频，直接复制这句话给 Agent。**
 
 ```text
-请从 https://github.com/Kyrie11123/city-sandbox.git 的 astra 分支安装 Blender 城市沙盘 Skill 到当前项目的 .agents/skills/city-sandbox-astra/，保留原版 city-sandbox。安装后请给我 15 秒穿越机拍摄示例。
+帮我装一下 GitHub 上 Kyrie11123/city-sandbox 仓库里 astra 分支的新版 Skill，装好给我看个上海示例。
 ```
+
+装好后，AI 会给你一个[上海陆家嘴示例](https://github.com/Kyrie11123/city-sandbox/tree/astra#装好后试试上海陆家嘴)。把地名换成想拍的街区就行。手动安装时，单独输入 `$city-sandbox-astra` 也能查看。
 
 两个版本可以并存。下面是交互版的使用说明。
 
