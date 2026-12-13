@@ -1,5 +1,22 @@
 # 城市沙盘 · City Sandbox
 
+## 选择你要制作的作品
+
+| 作品 | 版本 | 安装入口 |
+| --- | --- | --- |
+| 可交互 3D 城市沙盘、离线 HTML、灯光秀 | `city-sandbox` · 当前 main 分支 | 继续使用本页下方的安装指令 |
+| Blender 原生高精度模型、穿越机航拍、逐帧渲染 | `city-sandbox-astra` · astra 分支 | [安装与 15 秒示例](https://github.com/Kyrie11123/city-sandbox/tree/astra) · [下载 Astra ZIP](https://github.com/Kyrie11123/city-sandbox/archive/refs/heads/astra.zip) |
+
+**要做 Blender 穿越机视频，直接复制这句话给 Agent。**
+
+```text
+请从 https://github.com/Kyrie11123/city-sandbox.git 的 astra 分支安装 Blender 城市沙盘 Skill 到当前项目的 .agents/skills/city-sandbox-astra/，保留原版 city-sandbox。安装后请给我 15 秒穿越机拍摄示例。
+```
+
+两个版本可以并存。下面是交互版的使用说明。
+
+---
+
 用 AI Agent、Blender、OpenStreetMap 和 Three.js / WebGL，一口气把一整座城市做成可以在浏览器里双击离线漫游的 3D 城市沙盘。
 
 当前 **v3 版本** 融合了深圳、上海、杭州与**广州全流程实机踩坑升级**的写实渲染、防闪烁、分枝植物、全城流灯灯光秀与一键打包规范，装好就能直接跑出整城成品。
